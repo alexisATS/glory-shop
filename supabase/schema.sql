@@ -54,6 +54,12 @@ ALTER TABLE public.reviews ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.partnerships ENABLE ROW LEVEL SECURITY;
 
+-- Droits d'accès PostgreSQL explicites
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT SELECT ON TABLE public.products, public.reviews TO anon, authenticated;
+GRANT ALL PRIVILEGES ON TABLE public.products, public.reviews, public.orders, public.partnerships TO service_role;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO service_role;
+
 -- Politiques RLS : lecture publique uniquement sur products et reviews.
 -- Toutes les écritures et données clients passent par les Vercel Functions (/api/*).
 DROP POLICY IF EXISTS "Lecture publique produits" ON public.products;
