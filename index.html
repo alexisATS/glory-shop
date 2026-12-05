@@ -621,21 +621,66 @@
             { id: 401, cat: "beaute", name: "Parfum D'Exception 100ml", desc: "Notes d'Ambre & Vanille · Longue tenue", price: 65000, badge: "NOUVEAU", badgeType: "nouveau", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600" }
         ];
 
+        const initialReviews = [
+            { name: "Aïchatou M.", rating: 5, comment: "Qualité exceptionnelle ! Le sac en cuir surpasse toutes mes attentes." }
+        ];
+
+        const isApiAvailable = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+
         let catalog = JSON.parse(localStorage.getItem('glory_shop_catalog')) || initialCatalog;
         let cart = [];
         let currentRating = 5;
         let isAdminLoggedIn = false;
+        let adminSessionPassword = '';
         let currentCategoryFilter = 'all';
         let productToDeleteId = null;
+        let reviews = [...initialReviews];
 
-        let reviews = [
-            { name: "Aïchatou M.", rating: 5, comment: "Qualité exceptionnelle ! Le sac en cuir surpasse toutes mes attentes." }
-        ];
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
         function saveCatalogToStorage() { localStorage.setItem('glory_shop_catalog', JSON.stringify(catalog)); }
-        function formatPrice(num) { return num.toLocaleString('fr-FR') + " FCFA"; }
+        function formatPrice(num) { return Number(num).toLocaleString('fr-FR') + " FCFA"; }
 
         const fallbackImg = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600";
+
+        async function loadCatalogFromDB() {
+            if (!isApiAvailable) return;
+            try {
+                const res = await fetch('/api/products', { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (Array.isArray(data.products)) {
+                    catalog = data.products;
+                    saveCatalogToStorage();
+                    filterCatalog(currentCategoryFilter);
+                    if (isAdminLoggedIn) renderAdminProductsTable();
+                }
+            } catch (err) {
+                console.warn('Chargement catalogue Supabase indisponible, utilisation du cache local.', err);
+            }
+        }
+
+        async function loadReviewsFromDB() {
+            if (!isApiAvailable) return;
+            try {
+                const res = await fetch('/api/reviews', { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (Array.isArray(data.reviews)) {
+                    reviews = data.reviews;
+                    renderReviews();
+                }
+            } catch (err) {
+                console.warn('Chargement avis Supabase indisponible.', err);
+            }
+        }
 
         function renderProducts(items) {
             const grid = document.getElementById('mainProductsGrid');
@@ -643,18 +688,18 @@
             grid.innerHTML = items.map(item => `
                 <div class="product-card">
                     <div class="product-img-wrapper">
-                        ${item.badge ? `<span class="badge-tag badge-${item.badgeType}">${item.badge}</span>` : ''}
-                        <img src="${item.img}" class="product-thumb" alt="${item.name}" onerror="this.onerror=null; this.src='${fallbackImg}';">
+                        ${item.badge ? `<span class="badge-tag badge-${escapeHtml(item.badgeType)}">${escapeHtml(item.badge)}</span>` : ''}
+                        <img src="${escapeHtml(item.img)}" class="product-thumb" alt="${escapeHtml(item.name)}" onerror="this.onerror=null; this.src='${fallbackImg}';">
                     </div>
                     <div class="product-content">
                         <div>
-                            <div class="product-cat">${item.cat}</div>
-                            <h3 class="product-title">${item.name}</h3>
-                            <p class="product-desc">${item.desc}</p>
+                            <div class="product-cat">${escapeHtml(item.cat)}</div>
+                            <h3 class="product-title">${escapeHtml(item.name)}</h3>
+                            <p class="product-desc">${escapeHtml(item.desc)}</p>
                         </div>
                         <div class="product-footer">
                             <span class="product-price">${formatPrice(item.price)}</span>
-                            <button class="btn-add-cart" onclick="addToCart(${item.id})">+ Ajouter</button>
+                            <button class="btn-add-cart" onclick="addToCart(${Number(item.id)})">+ Ajouter</button>
                         </div>
                     </div>
                 </div>
@@ -715,17 +760,17 @@
             checkoutFormSection.style.display = 'flex';
             cartItemsContainer.innerHTML = cart.map(item => `
                 <div class="cart-item">
-                    <img src="${item.img}" class="cart-item-img" alt="${item.name}" onerror="this.onerror=null; this.src='${fallbackImg}';">
+                    <img src="${escapeHtml(item.img)}" class="cart-item-img" alt="${escapeHtml(item.name)}" onerror="this.onerror=null; this.src='${fallbackImg}';">
                     <div class="cart-item-details">
-                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-title">${escapeHtml(item.name)}</div>
                         <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
                         <div class="quantity-controls">
-                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                            <button class="qty-btn" onclick="changeQty(${Number(item.id)}, -1)">-</button>
                             <span class="qty-num">${item.qty}</span>
-                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                            <button class="qty-btn" onclick="changeQty(${Number(item.id)}, 1)">+</button>
                         </div>
                     </div>
-                    <button class="remove-btn" onclick="removeItem(${item.id})">&times;</button>
+                    <button class="remove-btn" onclick="removeItem(${Number(item.id)})">&times;</button>
                 </div>
             `).join('');
         }
@@ -740,12 +785,23 @@
 
             let message = `Bonjour GLORY SHOP, commande de ${prenom} ${nom} (${adresse}, ${email}) :\n\n`;
             let totalPrice = 0;
-            cart.forEach(item => {
+            const orderItems = cart.map(item => {
                 const sub = item.price * item.qty;
                 totalPrice += sub;
                 message += `• ${item.name} (x${item.qty}) : ${formatPrice(sub)}\n`;
+                return { id: item.id, name: item.name, price: item.price, qty: item.qty };
             });
             message += `\n*Total : ${formatPrice(totalPrice)}*`;
+
+            if (isApiAvailable) {
+                fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    keepalive: true,
+                    body: JSON.stringify({ nom, prenom, adresse, email, items: orderItems })
+                }).catch(err => console.warn('Sauvegarde commande Supabase échouée :', err));
+            }
+
             window.open(`https://wa.me/22962797936?text=${encodeURIComponent(message)}`, '_blank');
         }
 
@@ -755,6 +811,15 @@
             const phone = document.getElementById('pPhone').value.trim();
             const type = document.getElementById('pType').value;
             const proposition = document.getElementById('pProposition').value.trim();
+
+            if (isApiAvailable) {
+                fetch('/api/partnerships', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    keepalive: true,
+                    body: JSON.stringify({ nom, phone, type, proposition })
+                }).catch(err => console.warn('Sauvegarde partenariat Supabase échouée :', err));
+            }
 
             let message = `Bonjour GLORY SHOP, demande de partenariat de ${nom} (${phone}) [${type}] :\n\n${proposition}`;
             window.open(`https://wa.me/22962797936?text=${encodeURIComponent(message)}`, '_blank');
@@ -770,22 +835,46 @@
         function renderReviews() {
             const list = document.getElementById('reviewsList');
             if (!list) return;
-            list.innerHTML = reviews.map(rev => `
-                <div class="review-card">
-                    <div class="review-header">
-                        <span class="review-author">${rev.name}</span>
-                        <span class="review-stars">${'★'.repeat(rev.rating)}${'☆'.repeat(5 - rev.rating)}</span>
+            list.innerHTML = reviews.map(rev => {
+                const safeRating = Math.max(1, Math.min(5, Number(rev.rating) || 5));
+                return `
+                    <div class="review-card">
+                        <div class="review-header">
+                            <span class="review-author">${escapeHtml(rev.name)}</span>
+                            <span class="review-stars">${'★'.repeat(safeRating)}${'☆'.repeat(5 - safeRating)}</span>
+                        </div>
+                        <p class="review-text">${escapeHtml(rev.comment)}</p>
                     </div>
-                    <p class="review-text">${rev.comment}</p>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
-        function addReview(event) {
+        async function addReview(event) {
             event.preventDefault();
             const name = document.getElementById('revNom').value.trim();
             const comment = document.getElementById('revComment').value.trim();
             if (!name || !comment) return;
+
+            if (isApiAvailable) {
+                try {
+                    const res = await fetch('/api/reviews', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, rating: currentRating, comment })
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        reviews.unshift(data.review || { name, rating: currentRating, comment });
+                        renderReviews();
+                        document.getElementById('reviewForm').reset();
+                        setRating(5);
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('Enregistrement avis Supabase échoué :', err);
+                }
+            }
+
             reviews.unshift({ name, rating: currentRating, comment });
             renderReviews();
             document.getElementById('reviewForm').reset();
@@ -801,26 +890,51 @@
 
         function closeAdminModal() { document.getElementById('adminModalOverlay').classList.remove('active'); }
 
-        function handleAdminLogin(event) {
+        async function handleAdminLogin(event) {
             event.preventDefault();
-            if (document.getElementById('adminPassword').value === 'admin123') {
+            const password = document.getElementById('adminPassword').value;
+
+            if (isApiAvailable) {
+                try {
+                    const res = await fetch('/api/admin-login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ password })
+                    });
+                    if (res.ok) {
+                        isAdminLoggedIn = true;
+                        adminSessionPassword = password;
+                        document.getElementById('adminPassword').value = '';
+                        openAdminModal();
+                        return;
+                    } else {
+                        alert('Mot de passe incorrect !');
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('Erreur connexion admin API :', err);
+                }
+            }
+
+            if (password === 'admin123') {
                 isAdminLoggedIn = true;
+                adminSessionPassword = password;
                 document.getElementById('adminPassword').value = '';
                 openAdminModal();
             } else { alert('Mot de passe incorrect !'); }
         }
 
-        function logoutAdmin() { isAdminLoggedIn = false; openAdminModal(); }
+        function logoutAdmin() { isAdminLoggedIn = false; adminSessionPassword = ''; openAdminModal(); }
 
         function renderAdminProductsTable() {
             const tbody = document.getElementById('adminProductsTable');
             if (!tbody) return;
             tbody.innerHTML = catalog.map(p => `
                 <tr>
-                    <td><strong>${p.name}</strong></td>
-                    <td style="text-transform: capitalize;">${p.cat}</td>
+                    <td><strong>${escapeHtml(p.name)}</strong></td>
+                    <td style="text-transform: capitalize;">${escapeHtml(p.cat)}</td>
                     <td>${formatPrice(p.price)}</td>
-                    <td><button class="btn-danger" onclick="askDeleteProduct(${p.id})">Supprimer</button></td>
+                    <td><button class="btn-danger" onclick="askDeleteProduct(${Number(p.id)})">Supprimer</button></td>
                 </tr>
             `).join('');
         }
@@ -831,10 +945,27 @@
             document.getElementById('confirmModalOverlay').classList.add('active');
         }
 
-        function confirmDelete(isConfirmed) {
+        async function confirmDelete(isConfirmed) {
             document.getElementById('confirmModalOverlay').classList.remove('active');
             if (isConfirmed && productToDeleteId) {
-                catalog = catalog.filter(p => p.id !== productToDeleteId);
+                const targetId = productToDeleteId;
+                if (isApiAvailable) {
+                    try {
+                        const res = await fetch(`/api/products?id=${encodeURIComponent(targetId)}`, {
+                            method: 'DELETE',
+                            headers: { 'x-admin-password': adminSessionPassword }
+                        });
+                        if (!res.ok) {
+                            const errData = await res.json().catch(() => ({}));
+                            alert(errData.error || 'Impossible de supprimer le produit en base de données.');
+                            productToDeleteId = null;
+                            return;
+                        }
+                    } catch (err) {
+                        console.warn('Erreur suppression Supabase :', err);
+                    }
+                }
+                catalog = catalog.filter(p => p.id !== targetId);
                 saveCatalogToStorage();
                 filterCatalog(currentCategoryFilter);
                 renderAdminProductsTable();
@@ -842,14 +973,47 @@
             productToDeleteId = null;
         }
 
-        function adminAddProduct(event) {
+        async function adminAddProduct(event) {
             event.preventDefault();
             const name = document.getElementById('newProdName').value.trim();
             const cat = document.getElementById('newProdCat').value;
-            const price = parseInt(document.getElementById('newProdPrice').value);
+            const price = parseInt(document.getElementById('newProdPrice').value, 10);
             const badge = document.getElementById('newProdBadge').value;
             let img = document.getElementById('newProdImg').value.trim() || fallbackImg;
             const desc = document.getElementById('newProdDesc').value.trim();
+
+            if (isApiAvailable) {
+                try {
+                    const res = await fetch('/api/products', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-admin-password': adminSessionPassword
+                        },
+                        body: JSON.stringify({ cat, name, desc, price, badge, img })
+                    });
+                    if (!res.ok) {
+                        const errData = await res.json().catch(() => ({}));
+                        alert(errData.error || "Erreur lors de l'ajout du produit en base de données.");
+                        return;
+                    }
+                    const data = await res.json();
+                    if (data.product) {
+                        catalog.unshift(data.product);
+                    }
+                    saveCatalogToStorage();
+                    filterCatalog(currentCategoryFilter);
+                    renderAdminProductsTable();
+                    alert('Produit ajouté avec succès !');
+                    document.getElementById('newProdName').value = '';
+                    document.getElementById('newProdPrice').value = '';
+                    document.getElementById('newProdImg').value = '';
+                    document.getElementById('newProdDesc').value = '';
+                    return;
+                } catch (err) {
+                    console.warn('Erreur ajout Supabase :', err);
+                }
+            }
 
             catalog.unshift({
                 id: Date.now(),
@@ -873,6 +1037,8 @@
             setRating(5);
             renderReviews();
             filterCatalog('all');
+            loadCatalogFromDB();
+            loadReviewsFromDB();
         });
     </script>
 </body>
