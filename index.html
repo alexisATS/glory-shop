@@ -26,9 +26,6 @@
         html { scroll-behavior: smooth; }
         body { background-color: var(--bg-dark); color: var(--text-main); font-family: var(--font-main); overflow-x: hidden; }
 
-        /* BANDEAU SUPERIEUR */
-        .top-bar { background: linear-gradient(90deg, #B87333, #D4AF37); color: #0F0F11; font-size: 12px; font-weight: 700; text-align: center; padding: 8px; letter-spacing: 1px; text-transform: uppercase; }
-
         /* HEADER GLASSMORPHISM */
         header { position: sticky; top: 0; z-index: 1000; background: rgba(15, 15, 17, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
         .nav-container { max-width: 1280px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; }
@@ -275,43 +272,6 @@
         .btn-partner-submit { width: 100%; background: var(--orange-bright); color: #ffffff; border: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.2s ease, transform 0.1s ease; text-transform: uppercase; letter-spacing: 0.5px; }
         .btn-partner-submit:hover { background: #E05E00; transform: translateY(-2px); }
 
-        /* MODAL ADMIN */
-        .admin-modal-overlay {
-            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease;
-        }
-        .admin-modal-overlay.active { opacity: 1; visibility: visible; }
-
-        .admin-box {
-            background: var(--bg-card); border: 1px solid var(--copper); border-radius: 20px; width: 90%; max-width: 800px; max-height: 90vh; overflow-y: auto; padding: 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); position: relative;
-        }
-
-        /* MODAL DE CONFIRMATION (Z-INDEX SUPERIEUR A L'ADMIN) */
-        .confirm-modal-overlay {
-            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 3000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease;
-        }
-        .confirm-modal-overlay.active { opacity: 1; visibility: visible; }
-        
-        .confirm-box { 
-            background: #18181C; border: 1px solid var(--border); border-radius: 20px; width: 90%; max-width: 420px; padding: 32px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.9);
-        }
-        .confirm-box h3 { color: var(--text-main); font-size: 20px; margin-bottom: 12px; font-weight: 700; }
-        .confirm-box p { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
-        .confirm-actions { display: flex; gap: 12px; justify-content: center; }
-        
-        .btn-confirm-yes { background: #EF4444; color: white; border: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 14px; }
-        .btn-confirm-yes:hover { background: #DC2626; }
-        .btn-confirm-no { background: rgba(255,255,255,0.1); color: white; border: 1px solid var(--border); padding: 12px 28px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 14px; }
-        .btn-confirm-no:hover { background: rgba(255,255,255,0.2); }
-
-        .admin-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
-        .admin-box-header h2 { color: var(--gold); font-size: 22px; }
-        .btn-admin-close { background: none; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
-
-        .admin-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
-        .admin-table th, .admin-table td { border: 1px solid var(--border); padding: 10px; text-align: left; }
-        .admin-table th { background: rgba(255, 255, 255, 0.05); color: var(--gold); }
-        .btn-danger { background: #EF4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 700; }
-
         /* BOUTON FLOTTANT WHATSAPP */
         .whatsapp-float { position: fixed; bottom: 24px; right: 24px; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4); z-index: 999; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; }
         .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6); }
@@ -377,8 +337,6 @@
     </style>
 </head>
 <body id="top">
-
-    <div class="top-bar">Bienvenue chez GLORY SHOP</div>
 
     <header>
         <div class="nav-container">
@@ -522,64 +480,6 @@
         </div>
     </section>
 
-    <!-- POP-UP CONFIRMATION SUPPRESSION PERSONNALISÉE (AFFICHÉE AU PREMIER PLAN) -->
-    <div class="confirm-modal-overlay" id="confirmModalOverlay">
-        <div class="confirm-box">
-            <h3>Confirmation de suppression</h3>
-            <p>Voulez-vous vraiment supprimer ce produit du catalogue ?</p>
-            <div class="confirm-actions">
-                <button class="btn-confirm-yes" onclick="confirmDelete(true)">Oui</button>
-                <button class="btn-confirm-no" onclick="confirmDelete(false)">Non</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL CONNEXION ET PANNEAU D'ADMINISTRATION -->
-    <div class="admin-modal-overlay" id="adminModalOverlay">
-        <div class="admin-box" id="adminLoginForm">
-            <div class="admin-box-header">
-                <h2>Accès Administrateur</h2>
-                <button class="btn-admin-close" onclick="closeAdminModal()">&times;</button>
-            </div>
-            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">Veuillez saisir votre mot de passe administrateur pour accéder à l'interface de gestion.</p>
-            <form onsubmit="handleAdminLogin(event)">
-                <div class="p-form-group"><label for="adminPassword">Mot de passe</label><input type="password" id="adminPassword" placeholder="Entrez votre mot de passe" required></div>
-                <button type="submit" class="btn-partner-submit" style="margin-top: 10px;">Se Connecter</button>
-            </form>
-        </div>
-
-        <div class="admin-box" id="adminDashboard" style="display: none;">
-            <div class="admin-box-header">
-                <h2>Panneau Administrateur — GLORY SHOP</h2>
-                <div>
-                    <button class="btn-danger" onclick="logoutAdmin()">Déconnexion</button>
-                    <button class="btn-admin-close" onclick="closeAdminModal()">&times;</button>
-                </div>
-            </div>
-
-            <h3 style="color: var(--copper); font-size: 16px; margin-bottom: 14px;">Ajouter un nouveau produit</h3>
-            <form onsubmit="adminAddProduct(event)" style="margin-bottom: 30px;">
-                <div class="p-form-row">
-                    <div class="p-form-group"><label>Nom du produit *</label><input type="text" id="newProdName" placeholder="Ex: Sac Luxe Cuivre" required></div>
-                    <div class="p-form-group"><label>Catégorie *</label><select id="newProdCat" required><option value="habillement">Habillement</option><option value="maroquinerie">Maroquinerie</option><option value="accessoires">Accessoires</option><option value="beaute">Beauté & Parfums</option></select></div>
-                </div>
-                <div class="p-form-row">
-                    <div class="p-form-group"><label>Prix (FCFA) *</label><input type="number" id="newProdPrice" placeholder="Ex: 85000" required></div>
-                    <div class="p-form-group"><label>Badge (Optionnel)</label><select id="newProdBadge"><option value="">Aucun</option><option value="PROMO">PROMO</option><option value="NOUVEAU">NOUVEAU</option></select></div>
-                </div>
-                <div class="p-form-group"><label>Lien Direct de l'image *</label><input type="url" id="newProdImg" placeholder="https://i.ibb.co/..." required></div>
-                <div class="p-form-group"><label>Description courte *</label><textarea id="newProdDesc" rows="2" placeholder="Description du produit..." required></textarea></div>
-                <button type="submit" class="btn-partner-submit">Ajouter au Catalogue</button>
-            </form>
-
-            <h3 style="color: var(--copper); font-size: 16px; margin-bottom: 10px;">Gestion des produits en catalogue</h3>
-            <table class="admin-table">
-                <thead><tr><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Actions</th></tr></thead>
-                <tbody id="adminProductsTable"></tbody>
-            </table>
-        </div>
-    </div>
-
     <!-- BOUTON FLOTTANT WHATSAPP -->
     <a href="https://wa.me/22962797936?text=Bonjour%20GLORY%20SHOP,%20j'aimerais%20avoir%20plus%20d'informations." class="whatsapp-float" target="_blank" title="Discuter directement sur WhatsApp">
         <svg viewBox="0 0 32 32"><path d="M16 2a13.9 13.9 0 0 0-12 21l-1.9 7 7.2-1.9A13.9 13.9 0 1 0 16 2zm0 25.4a11.5 11.5 0 0 1-5.9-1.6l-.4-.2-4.4 1.1 1.2-4.3-.3-.4A11.5 11.5 0 1 1 16 27.4zm6.3-8.6c-.3-.2-2-.1-2.3-.2s-.6.2-.8.5-1 1.2-1.2 1.4-.4.3-.7.1a9.2 9.2 0 0 1-2.7-1.7 10.2 10.2 0 0 1-1.9-2.3c-.2-.3 0-.5.1-.7s.3-.4.5-.6l.3-.5c.1-.2 0-.4 0-.5s-.8-2-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.8.1-1.2.6s-1.6 1.6-1.6 3.8 1.6 4.4 1.8 4.7 3.2 4.9 7.8 6.9c1.1.5 2 .8 2.7 1a6.5 6.5 0 0 0 3 .2 4.9 4.9 0 0 0 3.2-2.3 4 4 0 0 0 .3-2.3c-.2-.2-.6-.3-1-.5z"/></svg>
@@ -608,7 +508,7 @@
     </aside>
 
     <footer>
-        <p>&copy; GLORY SHOP. Tous droits réservés. | Site Officiel : <a href="https://www.glory-shop.com" target="_blank">www.glory-shop.com</a> | <a href="javascript:void(0)" onclick="openAdminModal()">Espace Admin</a></p>
+        <p>&copy; GLORY SHOP. Tous droits réservés. | Site Officiel : <a href="https://www.glory-shop.com" target="_blank">www.glory-shop.com</a></p>
     </footer>
 
     <script>
@@ -630,10 +530,7 @@
         let catalog = JSON.parse(localStorage.getItem('glory_shop_catalog')) || initialCatalog;
         let cart = [];
         let currentRating = 5;
-        let isAdminLoggedIn = false;
-        let adminSessionPassword = '';
         let currentCategoryFilter = 'all';
-        let productToDeleteId = null;
         let reviews = [...initialReviews];
 
         function escapeHtml(str) {
@@ -660,7 +557,6 @@
                     catalog = data.products;
                     saveCatalogToStorage();
                     filterCatalog(currentCategoryFilter);
-                    if (isAdminLoggedIn) renderAdminProductsTable();
                 }
             } catch (err) {
                 console.warn('Chargement catalogue Supabase indisponible, utilisation du cache local.', err);
@@ -879,158 +775,6 @@
             renderReviews();
             document.getElementById('reviewForm').reset();
             setRating(5);
-        }
-
-        function openAdminModal() {
-            document.getElementById('adminModalOverlay').classList.add('active');
-            document.getElementById('adminLoginForm').style.display = isAdminLoggedIn ? 'none' : 'block';
-            document.getElementById('adminDashboard').style.display = isAdminLoggedIn ? 'block' : 'none';
-            if (isAdminLoggedIn) renderAdminProductsTable();
-        }
-
-        function closeAdminModal() { document.getElementById('adminModalOverlay').classList.remove('active'); }
-
-        async function handleAdminLogin(event) {
-            event.preventDefault();
-            const password = document.getElementById('adminPassword').value;
-
-            if (isApiAvailable) {
-                try {
-                    const res = await fetch('/api/admin-login', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ password })
-                    });
-                    if (res.ok) {
-                        isAdminLoggedIn = true;
-                        adminSessionPassword = password;
-                        document.getElementById('adminPassword').value = '';
-                        openAdminModal();
-                        return;
-                    } else {
-                        alert('Mot de passe incorrect !');
-                        return;
-                    }
-                } catch (err) {
-                    console.warn('Erreur connexion admin API :', err);
-                }
-            }
-
-            if (password === 'admin123') {
-                isAdminLoggedIn = true;
-                adminSessionPassword = password;
-                document.getElementById('adminPassword').value = '';
-                openAdminModal();
-            } else { alert('Mot de passe incorrect !'); }
-        }
-
-        function logoutAdmin() { isAdminLoggedIn = false; adminSessionPassword = ''; openAdminModal(); }
-
-        function renderAdminProductsTable() {
-            const tbody = document.getElementById('adminProductsTable');
-            if (!tbody) return;
-            tbody.innerHTML = catalog.map(p => `
-                <tr>
-                    <td><strong>${escapeHtml(p.name)}</strong></td>
-                    <td style="text-transform: capitalize;">${escapeHtml(p.cat)}</td>
-                    <td>${formatPrice(p.price)}</td>
-                    <td><button class="btn-danger" onclick="askDeleteProduct(${Number(p.id)})">Supprimer</button></td>
-                </tr>
-            `).join('');
-        }
-
-        /* DEMANDE DE CONFIRMATION S'AFFICHANT AU PREMIER PLAN DANS L'ADMIN */
-        function askDeleteProduct(id) {
-            productToDeleteId = id;
-            document.getElementById('confirmModalOverlay').classList.add('active');
-        }
-
-        async function confirmDelete(isConfirmed) {
-            document.getElementById('confirmModalOverlay').classList.remove('active');
-            if (isConfirmed && productToDeleteId) {
-                const targetId = productToDeleteId;
-                if (isApiAvailable) {
-                    try {
-                        const res = await fetch(`/api/products?id=${encodeURIComponent(targetId)}`, {
-                            method: 'DELETE',
-                            headers: { 'x-admin-password': adminSessionPassword }
-                        });
-                        if (!res.ok) {
-                            const errData = await res.json().catch(() => ({}));
-                            alert(errData.error || 'Impossible de supprimer le produit en base de données.');
-                            productToDeleteId = null;
-                            return;
-                        }
-                    } catch (err) {
-                        console.warn('Erreur suppression Supabase :', err);
-                    }
-                }
-                catalog = catalog.filter(p => p.id !== targetId);
-                saveCatalogToStorage();
-                filterCatalog(currentCategoryFilter);
-                renderAdminProductsTable();
-            }
-            productToDeleteId = null;
-        }
-
-        async function adminAddProduct(event) {
-            event.preventDefault();
-            const name = document.getElementById('newProdName').value.trim();
-            const cat = document.getElementById('newProdCat').value;
-            const price = parseInt(document.getElementById('newProdPrice').value, 10);
-            const badge = document.getElementById('newProdBadge').value;
-            let img = document.getElementById('newProdImg').value.trim() || fallbackImg;
-            const desc = document.getElementById('newProdDesc').value.trim();
-
-            if (isApiAvailable) {
-                try {
-                    const res = await fetch('/api/products', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'x-admin-password': adminSessionPassword
-                        },
-                        body: JSON.stringify({ cat, name, desc, price, badge, img })
-                    });
-                    if (!res.ok) {
-                        const errData = await res.json().catch(() => ({}));
-                        alert(errData.error || "Erreur lors de l'ajout du produit en base de données.");
-                        return;
-                    }
-                    const data = await res.json();
-                    if (data.product) {
-                        catalog.unshift(data.product);
-                    }
-                    saveCatalogToStorage();
-                    filterCatalog(currentCategoryFilter);
-                    renderAdminProductsTable();
-                    alert('Produit ajouté avec succès !');
-                    document.getElementById('newProdName').value = '';
-                    document.getElementById('newProdPrice').value = '';
-                    document.getElementById('newProdImg').value = '';
-                    document.getElementById('newProdDesc').value = '';
-                    return;
-                } catch (err) {
-                    console.warn('Erreur ajout Supabase :', err);
-                }
-            }
-
-            catalog.unshift({
-                id: Date.now(),
-                cat, name, desc, price, badge,
-                badgeType: badge === 'PROMO' ? 'promo' : (badge === 'NOUVEAU' ? 'nouveau' : ''),
-                img
-            });
-
-            saveCatalogToStorage();
-            filterCatalog(currentCategoryFilter);
-            renderAdminProductsTable();
-
-            alert('Produit ajouté avec succès !');
-            document.getElementById('newProdName').value = '';
-            document.getElementById('newProdPrice').value = '';
-            document.getElementById('newProdImg').value = '';
-            document.getElementById('newProdDesc').value = '';
         }
 
         document.addEventListener('DOMContentLoaded', function() {

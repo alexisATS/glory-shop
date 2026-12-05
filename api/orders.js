@@ -1,17 +1,4 @@
-import { isAdminAuthorized, jsonResponse, supabaseRest } from './_supabase.js';
-
-export async function GET(request) {
-  try {
-    if (!isAdminAuthorized(request)) {
-      return jsonResponse({ error: 'Accès administrateur requis.' }, 401);
-    }
-    const rows = await supabaseRest('orders?select=*&order=created_at.desc&limit=50');
-    return jsonResponse({ orders: rows || [] });
-  } catch (error) {
-    console.error('[api/orders GET]', error);
-    return jsonResponse({ error: error.message || 'Impossible de charger les commandes.' }, 500);
-  }
-}
+import { jsonResponse, supabaseRest } from './_supabase.js';
 
 export async function POST(request) {
   try {
