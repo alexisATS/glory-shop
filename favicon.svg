@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="copperGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8C4F1E"/>
+      <stop offset="50%" stop-color="#C88A4B"/>
+      <stop offset="100%" stop-color="#E6C27A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#1C1917"/>
+  <path d="M32 10 L14 20.5 V43.5 L32 54 L50 43.5 V31 H33" fill="none" stroke="url(#copperGrad)" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M21 43 L47 17" fill="none" stroke="url(#copperGrad)" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="36,14 51,13 50,28" fill="url(#copperGrad)"/>
+</svg>
