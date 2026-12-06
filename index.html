@@ -397,10 +397,11 @@
             .nav-links { display: none; }
             .menu-toggle { display: inline-flex; }
             .cart-btn { padding: 8px 13px; font-size: 12px; }
-            .filter-wrapper { flex-direction: column; align-items: center; gap: 12px; }
-            .filter-label { margin-right: 0; }
-            .filter-chips { width: 100%; flex-wrap: wrap; justify-content: center; gap: 8px; }
-            .filter-chip { padding: 8px 14px; font-size: 12px; }
+            .filter-wrapper { flex-direction: column; align-items: stretch; gap: 12px; }
+            .filter-label { margin-right: 0; text-align: center; }
+            .filter-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+            .filter-chip { width: 100%; text-align: center; padding: 11px 10px; font-size: 13px; border-radius: 14px; }
+            .filter-chip:first-child { grid-column: 1 / -1; }
         }
 
         @media (max-width: 768px) {
@@ -413,6 +414,7 @@
             .p-form-row { flex-direction: column; gap: 0; }
             .reviews-list { padding-right: 0; }
             .whatsapp-float { width: 54px; height: 54px; bottom: 18px; right: 16px; }
+            footer { padding: 26px 20px 84px; }
         }
 
         @media (max-width: 480px) {
@@ -619,7 +621,7 @@
     </aside>
 
     <footer>
-        <p>&copy; GLORY SHOP. Tous droits réservés. | Site Officiel : <a href="https://www.glory-shop.com" target="_blank">www.glory-shop.com</a></p>
+        <p>&copy; 2026 GLORY SHOP — Élégance au quotidien. Tous droits réservés.</p>
     </footer>
 
     <script>
