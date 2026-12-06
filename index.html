@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GLORY SHOP — Élégance au quotidien</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/jpeg" href="brand-icon.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -35,7 +35,7 @@
         .nav-container { max-width: 1280px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; }
         
         .brand-logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; flex-shrink: 0; }
-        .brand-mark { width: 38px; height: 38px; flex-shrink: 0; display: block; }
+        .brand-mark { width: 42px; height: 42px; flex-shrink: 0; display: block; border-radius: 10px; object-fit: cover; box-shadow: 0 3px 10px rgba(28, 25, 23, 0.16); border: 1px solid rgba(154, 91, 37, 0.25); }
         .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
         .brand-name { font-family: var(--font-serif); font-size: 19px; font-weight: 700; letter-spacing: 2px; color: var(--text-main); text-transform: uppercase; }
         .brand-tagline { font-size: 9px; font-weight: 600; letter-spacing: 1.6px; color: var(--copper); text-transform: uppercase; margin-top: 3px; }
@@ -452,7 +452,7 @@
 
         @media (max-width: 960px) {
             .nav-container { padding: 10px 16px; }
-            .brand-mark { width: 32px; height: 32px; }
+            .brand-mark { width: 36px; height: 36px; border-radius: 9px; }
             .brand-name { font-size: 16px; letter-spacing: 1.5px; }
             .brand-tagline { font-size: 8px; letter-spacing: 1.2px; }
             .nav-links { display: none; }
@@ -501,19 +501,7 @@
     <header>
         <div class="nav-container">
             <a href="#top" class="brand-logo" aria-label="GLORY SHOP — Accueil">
-                <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="gsBrandGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#7C4519"/>
-                            <stop offset="50%" stop-color="#B87333"/>
-                            <stop offset="100%" stop-color="#DFB86C"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="64" height="64" rx="14" fill="#1C1917"/>
-                    <path d="M32 10 L14 20.5 V43.5 L32 54 L50 43.5 V31 H33" fill="none" stroke="url(#gsBrandGrad)" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
-                    <path d="M21 43 L47 17" fill="none" stroke="url(#gsBrandGrad)" stroke-width="5" stroke-linecap="round"/>
-                    <polygon points="36,14 51,13 50,28" fill="url(#gsBrandGrad)"/>
-                </svg>
+                <img src="./brand-icon.jpg" alt="GLORY SHOP" class="brand-mark">
                 <span class="brand-text">
                     <span class="brand-name">GLORY SHOP</span>
                     <span class="brand-tagline">Élégance au quotidien</span>
@@ -560,10 +548,7 @@
             <div class="hero-divider"></div>
             <p>GLORY SHOP regroupe des pièces d'exception dans l'habillement, la maroquinerie, les accessoires et la beauté pour accompagner les passionnés d'élégance et de distinction au quotidien.</p>
             <div class="hero-actions">
-                <a href="#boutique" class="btn-hero-primary">
-                    <span>Découvrir la collection</span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </a>
+                <a href="#boutique" class="btn-hero-primary">Découvrir la collection</a>
                 <a href="#partenariat" class="btn-hero-secondary">Partenariats B2B</a>
             </div>
         </div>
