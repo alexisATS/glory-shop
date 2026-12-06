@@ -195,11 +195,12 @@
             background: var(--bg-card);
             color: var(--text-main);
             border: 1px solid var(--border);
-            padding: 14px 22px;
+            padding: 14px 24px;
             border-radius: 12px;
             font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.4px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
@@ -252,27 +253,15 @@
         .value-card { 
             background: var(--bg-card); 
             border: 1px solid var(--border); 
+            border-top: 3px solid var(--copper);
             border-radius: 16px; 
-            padding: 30px 20px; 
+            padding: 28px 22px; 
             text-align: center; 
             box-shadow: var(--shadow-soft);
             transition: all 0.3s ease;
         }
         .value-card:hover { border-color: var(--copper); transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
-        .value-icon {
-            width: 52px;
-            height: 52px;
-            margin: 0 auto 16px;
-            border-radius: 14px;
-            background: var(--copper-glow);
-            border: 1px solid rgba(154, 91, 37, 0.32);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--copper);
-        }
-        .value-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-        .value-name { font-size: 17px; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
+        .value-name { font-size: 16px; font-weight: 700; color: var(--copper); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px; }
         .value-text { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
 
         /* SECTION À PROPOS */
@@ -388,10 +377,8 @@
         .partenariat-info h2 { font-size: 32px; font-weight: 800; color: var(--text-main); margin-bottom: 16px; line-height: 1.2; }
         .partenariat-info h2 span { color: var(--copper); }
         .partenariat-intro { color: var(--text-muted); font-size: 15px; line-height: 1.6; margin-bottom: 30px; }
-        .partenariat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; gap: 20px; align-items: center; box-shadow: var(--shadow-soft); transition: border-color 0.3s ease; }
+        .partenariat-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--copper); border-radius: 16px; padding: 24px 26px; box-shadow: var(--shadow-soft); transition: border-color 0.3s ease; }
         .partenariat-card:hover { border-color: var(--copper); }
-        .partenariat-card-icon { width: 58px; height: 58px; flex-shrink: 0; background: var(--copper-glow); border: 1px solid rgba(154, 91, 37, 0.32); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--copper); }
-        .partenariat-card-icon svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
         .partenariat-card-content h3 { font-size: 18px; font-weight: 700; color: var(--copper); margin-bottom: 6px; }
         .partenariat-card-content p { color: var(--text-muted); font-size: 13px; line-height: 1.55; }
 
@@ -759,7 +746,7 @@
             <p>GLORY SHOP regroupe des pièces d'exception dans l'habillement, la maroquinerie, les accessoires et la beauté pour accompagner les passionnés d'élégance et de distinction au quotidien.</p>
             <div class="hero-actions">
                 <a href="#boutique" class="btn-hero-primary">Découvrir la collection</a>
-                <a href="#partenariat" class="btn-hero-secondary">Partenariats B2B</a>
+                <a href="#partenariat" class="btn-hero-secondary">PARTENARIATS</a>
             </div>
         </div>
 
@@ -797,10 +784,10 @@
         </div>
 
         <div class="values-grid">
-            <div class="value-card"><span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path></svg></span><h3 class="value-name">Professionnalisme</h3><p class="value-text">Des standards rigoureux dans le choix des pièces, le suivi de votre commande et la livraison de vos articles.</p></div>
-            <div class="value-card"><span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span><h3 class="value-name">Qualité</h3><p class="value-text">Des textiles raffinés, des cuirs travaillés et des finitions soignées sélectionnés au meilleur niveau.</p></div>
-            <div class="value-card"><span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg></span><h3 class="value-name">Confiance</h3><p class="value-text">Une relation personnalisée et transparente avec nos clients, fondée sur la qualité réelle et la sincérité.</p></div>
-            <div class="value-card"><span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></span><h3 class="value-name">Satisfaction</h3><p class="value-text">Un service client à votre écoute pour garantir une expérience d'achat agréable et sans compromis.</p></div>
+            <div class="value-card"><h3 class="value-name">Professionnalisme</h3><p class="value-text">Des standards rigoureux dans le choix des pièces, le suivi de votre commande et la livraison de vos articles.</p></div>
+            <div class="value-card"><h3 class="value-name">Qualité</h3><p class="value-text">Des textiles raffinés, des cuirs travaillés et des finitions soignées sélectionnés au meilleur niveau.</p></div>
+            <div class="value-card"><h3 class="value-name">Confiance</h3><p class="value-text">Une relation personnalisée et transparente avec nos clients, fondée sur la qualité réelle et la sincérité.</p></div>
+            <div class="value-card"><h3 class="value-name">Satisfaction</h3><p class="value-text">Un service client à votre écoute pour garantir une expérience d'achat agréable et sans compromis.</p></div>
         </div>
     </section>
 
@@ -817,7 +804,6 @@
     <!-- SECTION BOUTIQUE -->
     <section class="shop-section" id="boutique">
         <div class="filter-wrapper">
-            <span class="filter-label">Filtrer :</span>
             <div class="filter-chips">
                 <button class="filter-chip active" onclick="filterCatalog('all', this)">Tous</button>
                 <button class="filter-chip" onclick="filterCatalog('habillement', this)">Habillement</button>
@@ -856,10 +842,10 @@
     <section class="partenariat-section" id="partenariat">
         <div class="partenariat-wrapper">
             <div class="partenariat-info">
-                <span class="values-sub">COLLABORATION B2B</span>
+                <span class="values-sub">COLLABORATION COMMERCIALE</span>
                 <h2>Construisons quelque chose <span>ensemble</span></h2>
                 <p class="partenariat-intro">Vous êtes une boutique, un revendeur ou un commerçant souhaitant collaborer avec nous ? Nous sommes ouverts à des partenariats commerciaux stratégiques créateurs de valeur.</p>
-                <div class="partenariat-card"><div class="partenariat-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div><div class="partenariat-card-content"><h3>Partenariat Commercial</h3><p>Revente de produits, co-distribution ou intégration de nos collections d'exception dans votre offre commerciale.</p></div></div>
+                <div class="partenariat-card"><div class="partenariat-card-content"><h3>Partenariat Commercial</h3><p>Revente de produits, co-distribution ou intégration de nos collections d'exception dans votre offre commerciale.</p></div></div>
             </div>
 
             <div class="partenariat-form-box">
@@ -870,6 +856,7 @@
                         <div class="p-form-group"><label for="pNom">Nom / Entreprise *</label><input type="text" id="pNom" placeholder="Nom complet ou raison sociale" required></div>
                         <div class="p-form-group"><label for="pPhone">Téléphone WhatsApp *</label><input type="tel" id="pPhone" placeholder="+229..." required></div>
                     </div>
+                    <div class="p-form-group"><label for="pEmail">Adresse Email *</label><input type="email" id="pEmail" placeholder="votre.email@gmail.com" required></div>
                     <div class="p-form-group">
                         <label for="pType">Type de partenariat *</label>
                         <select id="pType" required>
@@ -877,7 +864,7 @@
                             <option value="Revente de produits">Revente de produits</option>
                             <option value="Co-distribution">Co-distribution</option>
                             <option value="Intégration de collections">Intégration de nos collections dans votre offre commerciale</option>
-                            <option value="Achat en gros / Fourniture B2B">Achat en gros / Fourniture B2B</option>
+                            <option value="Achat en gros / Approvisionnement">Achat en gros / Approvisionnement</option>
                             <option value="Autre partenariat commercial">Autre partenariat commercial</option>
                         </select>
                     </div>
@@ -921,6 +908,7 @@
                     <div class="form-group"><label for="clientNom">Nom *</label><input type="text" id="clientNom" placeholder="Votre nom" required></div>
                     <div class="form-group"><label for="clientPrenom">Prénom *</label><input type="text" id="clientPrenom" placeholder="Votre prénom" required></div>
                 </div>
+                <div class="form-group"><label for="clientPhone">Téléphone WhatsApp *</label><input type="tel" id="clientPhone" placeholder="+229..." required></div>
                 <div class="form-group"><label for="clientAdresse">Ville / Adresse de livraison *</label><input type="text" id="clientAdresse" placeholder="Ex: Cotonou, Haie Vive..." required></div>
                 <div class="form-group"><label for="clientEmail">Adresse Email *</label><input type="email" id="clientEmail" placeholder="votre.email@gmail.com" required></div>
             </div>
@@ -1131,19 +1119,24 @@
 
         function sendOrderToWhatsApp() {
             if (cart.length === 0) return alert("Votre panier est vide !");
-            const nom = document.getElementById('clientNom').value.trim();
-            const prenom = document.getElementById('clientPrenom').value.trim();
-            const adresse = document.getElementById('clientAdresse').value.trim();
-            const email = document.getElementById('clientEmail').value.trim();
-            if (!nom || !prenom || !adresse || !email) return alert("Veuillez remplir vos informations de livraison.");
+            const nomEl = document.getElementById('clientNom');
+            const prenomEl = document.getElementById('clientPrenom');
+            const phoneEl = document.getElementById('clientPhone');
+            const adresseEl = document.getElementById('clientAdresse');
+            const emailEl = document.getElementById('clientEmail');
+
+            const nom = nomEl.value.trim();
+            const prenom = prenomEl.value.trim();
+            const phone = phoneEl.value.trim();
+            const adresse = adresseEl.value.trim();
+            const email = emailEl.value.trim();
+            if (!nom || !prenom || !phone || !adresse || !email) return alert("Veuillez remplir toutes vos informations de livraison (nom, prénom, téléphone, adresse et email).");
 
             let totalPrice = 0;
-            let totalArticles = 0;
             const lines = [];
             const orderItems = cart.map((item, idx) => {
                 const sub = item.price * item.qty;
                 totalPrice += sub;
-                totalArticles += item.qty;
                 lines.push(`${idx + 1}. *${item.name}*\n   Quantité : ${item.qty} × ${formatPrice(item.price)} = *${formatPrice(sub)}*`);
                 return { id: item.id, name: item.name, price: item.price, qty: item.qty };
             });
@@ -1157,6 +1150,7 @@
                 ``,
                 `*INFORMATIONS CLIENT*`,
                 `• Client : ${fullName}`,
+                `• Téléphone : ${phone}`,
                 `• Livraison : ${adresse}`,
                 `• Email : ${email}`,
                 ``,
@@ -1175,26 +1169,40 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     keepalive: true,
-                    body: JSON.stringify({ nom, prenom, adresse, email, items: orderItems })
+                    body: JSON.stringify({ nom, prenom, phone, adresse, email, items: orderItems })
                 }).catch(err => console.warn('Sauvegarde commande Supabase échouée :', err));
             }
 
             window.open(`https://wa.me/22962797936?text=${encodeURIComponent(message)}`, '_blank');
+
+            // Réinitialisation complète du formulaire et du panier
+            nomEl.value = '';
+            prenomEl.value = '';
+            phoneEl.value = '';
+            adresseEl.value = '';
+            emailEl.value = '';
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+            showToast('Commande prête sur WhatsApp');
         }
 
         function sendPartnershipToWhatsApp(event) {
             event.preventDefault();
             const nom = document.getElementById('pNom').value.trim();
             const phone = document.getElementById('pPhone').value.trim();
+            const email = document.getElementById('pEmail').value.trim();
             const type = document.getElementById('pType').value;
             const proposition = document.getElementById('pProposition').value.trim();
+
+            if (!nom || !phone || !email || !type || !proposition) return;
 
             if (isApiAvailable) {
                 fetch('/api/partnerships', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     keepalive: true,
-                    body: JSON.stringify({ nom, phone, type, proposition })
+                    body: JSON.stringify({ nom, phone, email, type, proposition })
                 }).catch(err => console.warn('Sauvegarde partenariat Supabase échouée :', err));
             }
 
@@ -1207,6 +1215,7 @@
                 `*COORDONNÉES*`,
                 `• Nom / Entreprise : ${nom}`,
                 `• Téléphone WhatsApp : ${phone}`,
+                `• Email : ${email}`,
                 `• Type de partenariat : ${type}`,
                 ``,
                 `*PROPOSITION / PROJET*`,
@@ -1217,6 +1226,10 @@
                 `${nom}`
             ].join('\n');
             window.open(`https://wa.me/22962797936?text=${encodeURIComponent(message)}`, '_blank');
+
+            // Réinitialisation complète du formulaire de partenariat
+            document.getElementById('partnershipForm').reset();
+            showToast('Proposition prête sur WhatsApp');
         }
 
         function setRating(rating) {

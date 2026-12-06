@@ -5,13 +5,16 @@ export async function POST(request) {
     const body = await request.json();
     const clientNom = String(body.nom || '').trim().slice(0, 120);
     const clientPrenom = String(body.prenom || '').trim().slice(0, 120);
-    const clientAdresse = String(body.adresse || '').trim().slice(0, 300);
+    const clientPhone = String(body.phone || '').trim().slice(0, 60);
+    const clientAdresse = String(body.adresse || '').trim().slice(0, 240);
     const clientEmail = String(body.email || '').trim().slice(0, 160);
     const items = Array.isArray(body.items) ? body.items : [];
 
     if (!clientNom || !clientPrenom || !clientAdresse || !clientEmail || items.length === 0) {
       return jsonResponse({ error: 'Informations de commande incomplètes.' }, 400);
     }
+
+    const fullAdresse = clientPhone ? `${clientAdresse} — Tél : ${clientPhone}` : clientAdresse;
 
     const normalizedItems = items.map((item) => ({
       id: item.id,
@@ -28,7 +31,7 @@ export async function POST(request) {
       body: {
         client_nom: clientNom,
         client_prenom: clientPrenom,
-        client_adresse: clientAdresse,
+        client_adresse: fullAdresse,
         client_email: clientEmail,
         items: normalizedItems,
         total_price: totalPrice,
