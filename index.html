@@ -708,8 +708,8 @@
 
             <ul class="nav-links">
                 <li><a href="#top">Accueil</a></li>
-                <li><a href="#a-propos">À Propos</a></li>
                 <li><a href="#boutique">Boutique</a></li>
+                <li><a href="#a-propos">À Propos</a></li>
                 <li><a href="#avis">Avis Clients</a></li>
                 <li><a href="#partenariat">Partenariats</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -730,8 +730,8 @@
         <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Navigation mobile">
             <ul class="mobile-nav-list">
                 <li><a href="#top" onclick="toggleMobileMenu(false)">Accueil</a></li>
-                <li><a href="#a-propos" onclick="toggleMobileMenu(false)">À Propos</a></li>
                 <li><a href="#boutique" onclick="toggleMobileMenu(false)">Boutique</a></li>
+                <li><a href="#a-propos" onclick="toggleMobileMenu(false)">À Propos</a></li>
                 <li><a href="#avis" onclick="toggleMobileMenu(false)">Avis Clients</a></li>
                 <li><a href="#partenariat" onclick="toggleMobileMenu(false)">Partenariats</a></li>
                 <li><a href="#contact" onclick="toggleMobileMenu(false)">Contact</a></li>
@@ -776,6 +776,30 @@
         </div>
     </div>
 
+    <!-- SECTION BOUTIQUE -->
+    <section class="shop-section" id="boutique">
+        <div class="filter-wrapper">
+            <div class="filter-chips">
+                <button class="filter-chip active" onclick="filterCatalog('all', this)">Tous</button>
+                <button class="filter-chip" onclick="filterCatalog('habillement', this)">Habillement</button>
+                <button class="filter-chip" onclick="filterCatalog('maroquinerie', this)">Maroquinerie</button>
+                <button class="filter-chip" onclick="filterCatalog('accessoires', this)">Accessoires</button>
+                <button class="filter-chip" onclick="filterCatalog('beaute', this)">Beauté & Parfums</button>
+            </div>
+        </div>
+        <div class="products-grid" id="mainProductsGrid"></div>
+    </section>
+
+    <!-- SECTION À PROPOS -->
+    <section class="about-section" id="a-propos">
+        <h2>À Propos de GLORY SHOP</h2>
+        <div class="about-grid">
+            <div class="about-card"><h3>Notre Mission</h3><p>Sublimer votre style au quotidien en proposant des articles d'exception, alliant élégance, confort et qualité irréprochable.</p></div>
+            <div class="about-card"><h3>Notre Vision</h3><p>Devenir la référence incontournable du luxe accessible et de la mode raffinée, en inspirant confiance et distinction.</p></div>
+            <div class="about-card"><h3>Notre Engagement</h3><p>Garantir un service client VIP, une sélection rigoureuse de nos pièces et une satisfaction totale lors de chaque commande.</p></div>
+        </div>
+    </section>
+
     <!-- SECTION VALEURS FONDATEURS -->
     <section class="values-section">
         <div class="values-header">
@@ -790,30 +814,6 @@
             <div class="value-card"><h3 class="value-name">Confiance</h3><p class="value-text">Une relation personnalisée et transparente avec nos clients, fondée sur la qualité réelle et la sincérité.</p></div>
             <div class="value-card"><h3 class="value-name">Satisfaction</h3><p class="value-text">Un service client à votre écoute pour garantir une expérience d'achat agréable et sans compromis.</p></div>
         </div>
-    </section>
-
-    <!-- SECTION À PROPOS -->
-    <section class="about-section" id="a-propos">
-        <h2>À Propos de GLORY SHOP</h2>
-        <div class="about-grid">
-            <div class="about-card"><h3>Notre Mission</h3><p>Sublimer votre style au quotidien en proposant des articles d'exception, alliant élégance, confort et qualité irréprochable.</p></div>
-            <div class="about-card"><h3>Notre Vision</h3><p>Devenir la référence incontournable du luxe accessible et de la mode raffinée, en inspirant confiance et distinction.</p></div>
-            <div class="about-card"><h3>Notre Engagement</h3><p>Garantir un service client VIP, une sélection rigoureuse de nos pièces et une satisfaction totale lors de chaque commande.</p></div>
-        </div>
-    </section>
-
-    <!-- SECTION BOUTIQUE -->
-    <section class="shop-section" id="boutique">
-        <div class="filter-wrapper">
-            <div class="filter-chips">
-                <button class="filter-chip active" onclick="filterCatalog('all', this)">Tous</button>
-                <button class="filter-chip" onclick="filterCatalog('habillement', this)">Habillement</button>
-                <button class="filter-chip" onclick="filterCatalog('maroquinerie', this)">Maroquinerie</button>
-                <button class="filter-chip" onclick="filterCatalog('accessoires', this)">Accessoires</button>
-                <button class="filter-chip" onclick="filterCatalog('beaute', this)">Beauté & Parfums</button>
-            </div>
-        </div>
-        <div class="products-grid" id="mainProductsGrid"></div>
     </section>
 
     <!-- SECTION AVIS CLIENTS -->
@@ -1381,7 +1381,7 @@
             const progressBar = document.getElementById('scrollProgress');
             const header = document.getElementById('siteHeader');
             const navLinks = Array.from(document.querySelectorAll('.nav-links a, .mobile-nav-list a'));
-            const sectionIds = ['a-propos', 'boutique', 'avis', 'partenariat', 'contact'];
+            const sectionIds = ['boutique', 'a-propos', 'avis', 'partenariat', 'contact'];
             const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
 
             function updateOnScroll() {
